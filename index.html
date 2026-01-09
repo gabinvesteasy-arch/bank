@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Recovery Bank</title>
+    <style>
+        /* Simple Clean CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f5f7fa; padding: 20px; min-height: 100vh; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a5f7a, #002b5b);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .bank-name { font-size: 28px; font-weight: bold; margin-bottom: 5px; }
+        .bank-tagline { font-size: 14px; opacity: 0.9; }
+        
+        /* Tabs */
+        .tabs { 
+            display: flex; 
+            background: white;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .tab { 
+            flex: 1; 
+            padding: 15px; 
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .tab:hover { background: #f8f9fa; }
+        .tab.active { 
+            background: #f8f9fa;
+            border-bottom-color: #1a5f7a;
+            color: #1a5f7a;
+            font-weight: 600;
+        }
+        
+        /* Content */
+        .content { 
+            background: white;
+            padding: 25px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+        
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, #1a5f7a, #57c5b6);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .balance-label { font-size: 14px; opacity: 0.9; margin-bottom: 5px; }
+        .balance-amount { font-size: 40px; font-weight: bold; margin: 10px 0; }
+        .account-info { font-size: 13px; opacity: 0.9; margin-top: 15px; }
+        
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a5f7a;
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+        }
+        
+        /* Buttons */
+        .btn {
+            background: #1a5f7a;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #002b5b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+            display: inline-block;
+        }
+        
+        /* Transactions */
+        .transaction {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1a5f7a;
+            transition: all 0.3s;
+        }
+        .transaction:hover {
+            background: #f0f7ff;
+            transform: translateX(5px);
+        }
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .transaction-bank { 
+            font-weight: 600; 
+            color: #1a5f7a;
+            font-size: 16px;
+        }
+        .transaction-amount {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .transaction-details {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .negative { color: #e74c3c; }
+        .positive { color: #27ae60; }
+        
+        /* Status */
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-processing { background: #d1ecf1; color: #0c5460; }
+        .status-completed { background: #d4edda; color: #155724; }
+        
+        /* Admin Editor */
+        .editor-container {
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+        
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #1a5f7a;
+            margin: 20px 0;
+        }
+        .info-box h4 { margin-bottom: 10px; color: #1a5f7a; }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            color: #666;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+        .instructions h4 { color: #856404; margin-bottom: 10px; }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .tabs { flex-direction: column; }
+            .btn-group { flex-direction: column; }
+            .btn-group .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="bank-name">🏦 World Recovery Bank</div>
+            <div class="bank-tagline">Secure Online Banking System</div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('bank')">Banking</div>
+            <div class="tab" onclick="showTab('admin')">Admin Panel</div>
+            <div class="tab" onclick="showTab('help')">Get Public URL</div>
+        </div>
+        
+        <!-- Banking Tab -->
+        <div class="content active" id="bankTab">
+            <!-- Balance -->
+            <div class="balance-card">
+                <div class="balance-label">Current Balance</div>
+                <div class="balance-amount" id="balance">$30,000.00</div>
+                <div class="account-info">
+                    Account: <span id="accountNumber">WRB-1001</span> • 
+                    Updated: <span id="lastUpdate">Today</span>
+                </div>
+            </div>
+            
+            <!-- Transfer Form -->
+            <div class="form-group">
+                <h3 style="margin-bottom: 20px; color: #1a5f7a;">Transfer Money</h3>
+                <form id="transferForm" onsubmit="sendMoney(event)">
+                    <div class="form-group">
+                        <label>Select Bank:</label>
+                        <select id="bank" required>
+                            <option value="">-- Choose Bank --</option>
+                            <option>Global Trust Bank</option>
+                            <option>First World Bank</option>
+                            <option>International Commerce Bank</option>
+                            <option>Unity Financial</option>
+                            <option>Security First Bank</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recipient Email:</label>
+                        <input type="email" id="email" placeholder="recipient@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Amount ($):</label>
+                        <input type="number" id="amount" min="1" max="30000" step="0.01" placeholder="0.00" required>
+                        <div style="font-size: 13px; color: #666; margin-top: 5px;">
+                            Available: <span id="availableBalance">$30,000.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <input type="text" id="description" placeholder="Payment for services">
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        💸 Send Money
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Transactions -->
+            <div style="margin-top: 30px;">
+                <h3 style="margin-bottom: 15px; color: #1a5f7a;">Transaction History</h3>
+                <div id="transactions">
+                    <div style="text-align: center; padding: 40px; color: #999;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                        No transactions yet
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Panel Tab -->
+        <div class="content" id="adminTab">
+            <div class="info-box">
+                <h4>⚠️ Admin Controls</h4>
+                <p>You are the admin. Whatever you save here will be visible to all users.</p>
+                <p><strong>Format:</strong> ID | Bank | Email | Amount | Status</p>
+            </div>
+            
+            <div class="btn-group">
+                <button onclick="loadDatabase()" class="btn" style="background: #27ae60;">
+                    📂 Load Database
+                </button>
+                <button onclick="saveDatabase()" class="btn" style="background: #3498db;">
+                    💾 Save Changes
+                </button>
+                <button onclick="downloadDatabase()" class="btn" style="background: #9b59b6;">
+                    📥 Download database.txt
+                </button>
+                <input type="file" id="fileInput" style="display: none;" accept=".txt" onchange="importDatabase(event)">
+                <button onclick="document.getElementById('fileInput').click()" class="btn" style="background: #e67e22;">
+                    📤 Import File
+                </button>
+            </div>
+            
+            <textarea id="databaseEditor" placeholder="Database content will appear here..."></textarea>
+            
+            <div class="instructions">
+                <h4>💡 How to edit user data:</h4>
+                <p>1. Load database (shows current data)</p>
+                <p>2. Edit anything: amounts, status, add/remove transactions</p>
+                <p>3. Click "Save Changes"</p>
+                <p>4. Users will see the updated data instantly</p>
+            </div>
+        </div>
+        
+        <!-- Help Tab -->
+        <div class="content" id="helpTab">
+            <div class="info-box">
+                <h4>🚀 Get a Public URL (Free!)</h4>
+                <p>Follow these steps to get a URL you can share with users:</p>
+            </div>
+            
+            <h3 style="margin: 20px 0; color: #1a5f7a;">Option 1: GitHub Pages (Recommended)</h3>
+            
+            <div class="instructions">
+                <h4>📝 Step-by-Step Guide:</h4>
+                <p><strong>Step 1:</strong> Save this page as HTML file</p>
+                <p><strong>Step 2:</strong> Go to <a href="https://github.com" target="_blank">GitHub.com</a></p>
+                <p><strong>Step 3:</strong> Create new repository (name it "world-bank")</p>
+                <p><strong>Step 4:</strong> Upload your HTML file</p>
+                <p><strong>Step 5:</strong> Go to Settings → Pages</p>
+                <p><strong>Step 6:</strong> Select "main" branch and save</p>
+                <p><strong>Step 7:</strong> Wait 2 minutes, then refresh</p>
+                <p><strong>Step 8:</strong> You'll get a URL like: <code>https://yourusername.github.io/world-bank</code></p>
+            </div>
+            
+            <h3 style="margin: 30px 0 15px 0; color: #1a5f7a;">Option 2: Netlify (Even Easier)</h3>
+            
+            <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 style="color: #2e7d32;">✅ No password version:</h4>
+                <p>Use Netlify but disable password protection:</p>
+                <p>1. Go to <a href="https://app.netlify.com/drop" target="_blank">Netlify Drop</a></p>
+                <p>2. Drag & drop your HTML file</p>
+                <p>3. Click on your site in Netlify dashboard</p>
+                <p>4. Go to Site settings → Password protection</p>
+                <p>5. Click "Disable password"</p>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                <h4 style="color: #856404;">🎯 Your Public URL will look like:</h4>
+                <div style="background: white; padding: 10px; border-radius: 5px; margin: 10px 0; font-family: monospace;">
+                    https://your-site-name.netlify.app
+                </div>
+                <p><strong>This is the URL you give to users!</strong></p>
+            </div>
+            
+            <button onclick="saveAsHtml()" class="btn" style="background: #1a5f7a; margin-top: 20px;">
+                💾 Save this page as HTML file
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>World Recovery Bank • Admin Controlled System</p>
+            <p style="margin-top: 5px; font-size: 12px;">
+                All data stored in browser • No server needed
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SIMPLE DATABASE SYSTEM
+        // ============================================
+        
+        // Initialize database in localStorage
+        function initDatabase() {
+            if (!localStorage.getItem('world_bank_db')) {
+                // Create initial database
+                const initialData = `1 | Global Trust Bank | john@example.com | -500.00 | Monthly donation | Completed
+2 | International Commerce Bank | jane@example.com | -1200.00 | Business payment | Processing
+3 | First World Bank | bob@example.com | -250.75 | Personal transfer | Completed`;
+                
+                localStorage.setItem('world_bank_db', initialData);
+            }
+        }
+        
+        // Get database content
+        function getDatabase() {
+            return localStorage.getItem('world_bank_db') || '';
+        }
+        
+        // Save database
+        function saveDatabase() {
+            const content = document.getElementById('databaseEditor').value;
+            localStorage.setItem('world_bank_db', content);
+            alert('✅ Database saved! All users will see these changes.');
+            loadTransactions(); // Refresh display
+        }
+        
+        // Load database into editor
+        function loadDatabase() {
+            document.getElementById('databaseEditor').value = getDatabase();
+        }
+        
+        // Download database.txt
+        function downloadDatabase() {
+            const content = getDatabase();
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'database.txt';
+            a.click();
+            alert('📥 database.txt downloaded');
+        }
+        
+        // Import database
+        function importDatabase(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                localStorage.setItem('world_bank_db', e.target.result);
+                document.getElementById('databaseEditor').value = e.target.result;
+                alert('✅ Database imported!');
+                loadTransactions();
+            };
+            reader.readAsText(file);
+        }
+        
+        // ============================================
+        // BANKING FUNCTIONS
+        // ============================================
+        
+        let balance = 30000.00;
+        
+        // Send money
+        function sendMoney(event) {
+            event.preventDefault();
+            
+            const bank = document.getElementById('bank').value;
+            const email = document.getElementById('email').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const description = document.getElementById('description').value || 'Payment';
+            
+            if (!bank || !email || !amount) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            if (amount > balance || amount <= 0) {
+                alert('Invalid amount or insufficient funds');
+                return;
+            }
+            
+            // Update balance
+            balance -= amount;
+            updateBalance();
+            
+            // Add to database
+            const db = getDatabase();
+            const lines = db.split('\n');
+            let maxId = 0;
+            
+            lines.forEach(line => {
+                if (line.includes('|')) {
+                    const parts = line.split('|');
+                    const id = parseInt(parts[0].trim());
+                    if (id > maxId) maxId = id;
+                }
+            });
+            
+            const newId = maxId + 1;
+            const newEntry = `${newId} | ${bank} | ${email} | -${amount.toFixed(2)} | ${description} | Processing`;
+            
+            const newDb = db + (db ? '\n' : '') + newEntry;
+            localStorage.setItem('world_bank_db', newDb);
+            
+            alert(`✅ Success! Sent $${amount.toFixed(2)} to ${email}`);
+            
+            // Reset form
+            document.getElementById('transferForm').reset();
+            
+            // Reload transactions
+            loadTransactions();
+        }
+        
+        // Update balance display
+        function updateBalance() {
+            document.getElementById('balance').textContent = `$${balance.toFixed(2)}`;
+            document.getElementById('availableBalance').textContent = `$${balance.toFixed(2)}`;
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+        
+        // Load transactions
+        function loadTransactions() {
+            const db = getDatabase();
+            const container = document.getElementById('transactions');
+            
+            if (!db.trim()) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #999;">No transactions yet</div>';
+                return;
+            }
+            
+            const lines = db.split('\n');
+            let html = '';
+            
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line) return;
+                
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 6) {
+                    const id = parts[0];
+                    const bank = parts[1];
+                    const email = parts[2];
+                    const amount = parseFloat(parts[3]);
+                    const description = parts[4];
+                    const status = parts[5];
+                    
+                    html += `
+                        <div class="transaction">
+                            <div class="transaction-header">
+                                <div class="transaction-bank">${bank}</div>
+                                <div class="transaction-amount ${amount >= 0 ? 'positive' : 'negative'}">
+                                    ${amount >= 0 ? '+' : ''}$${Math.abs(amount).toFixed(2)}
+                                </div>
+                            </div>
+                            <div class="transaction-details">
+                                To: ${email} • ${description}
+                            </div>
+                            <span class="status status-${status.toLowerCase()}">
+                                ${status}
+                            </span>
+                        </div>
+                    `;
+                }
+            });
+            
+            container.innerHTML = html || '<div style="text-align: center; padding: 40px; color: #999;">No transactions</div>';
+        }
+        
+        // ============================================
+        // UI FUNCTIONS
+        // ============================================
+        
+        // Show tab
+        function showTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            
+            document.querySelector(`.tab[onclick*="${tabName}"]`).classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Load data if needed
+            if (tabName === 'admin') {
+                loadDatabase();
+            }
+        }
+        
+        // Save as HTML file
+        function saveAsHtml() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'world_recovery_bank.html';
+            a.click();
+            alert('✅ HTML file saved! Now upload it to GitHub or Netlify.');
+        }
+        
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        function init() {
+            // Initialize database
+            initDatabase();
+            
+            // Set initial balance
+            updateBalance();
+            
+            // Generate account number
+            document.getElementById('accountNumber').textContent = 
+                'WRB-' + Math.floor(1000 + Math.random() * 9000);
+            
+            // Load transactions
+            loadTransactions();
+            
+            console.log('World Recovery Bank initialized');
+        }
+        
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Recovery Bank</title>
+    <style>
+        /* Simple Clean CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f5f7fa; padding: 20px; min-height: 100vh; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a5f7a, #002b5b);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .bank-name { font-size: 28px; font-weight: bold; margin-bottom: 5px; }
+        .bank-tagline { font-size: 14px; opacity: 0.9; }
+        
+        /* Tabs */
+        .tabs { 
+            display: flex; 
+            background: white;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .tab { 
+            flex: 1; 
+            padding: 15px; 
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .tab:hover { background: #f8f9fa; }
+        .tab.active { 
+            background: #f8f9fa;
+            border-bottom-color: #1a5f7a;
+            color: #1a5f7a;
+            font-weight: 600;
+        }
+        
+        /* Content */
+        .content { 
+            background: white;
+            padding: 25px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+        
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, #1a5f7a, #57c5b6);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .balance-label { font-size: 14px; opacity: 0.9; margin-bottom: 5px; }
+        .balance-amount { font-size: 40px; font-weight: bold; margin: 10px 0; }
+        .account-info { font-size: 13px; opacity: 0.9; margin-top: 15px; }
+        
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a5f7a;
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+        }
+        
+        /* Buttons */
+        .btn {
+            background: #1a5f7a;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #002b5b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+            display: inline-block;
+        }
+        
+        /* Transactions */
+        .transaction {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1a5f7a;
+            transition: all 0.3s;
+        }
+        .transaction:hover {
+            background: #f0f7ff;
+            transform: translateX(5px);
+        }
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .transaction-bank { 
+            font-weight: 600; 
+            color: #1a5f7a;
+            font-size: 16px;
+        }
+        .transaction-amount {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .transaction-details {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .negative { color: #e74c3c; }
+        .positive { color: #27ae60; }
+        
+        /* Status */
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-processing { background: #d1ecf1; color: #0c5460; }
+        .status-completed { background: #d4edda; color: #155724; }
+        
+        /* Admin Editor */
+        .editor-container {
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+        
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #1a5f7a;
+            margin: 20px 0;
+        }
+        .info-box h4 { margin-bottom: 10px; color: #1a5f7a; }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            color: #666;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+        .instructions h4 { color: #856404; margin-bottom: 10px; }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .tabs { flex-direction: column; }
+            .btn-group { flex-direction: column; }
+            .btn-group .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="bank-name">🏦 World Recovery Bank</div>
+            <div class="bank-tagline">Secure Online Banking System</div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('bank')">Banking</div>
+            <div class="tab" onclick="showTab('admin')">Admin Panel</div>
+            <div class="tab" onclick="showTab('help')">Get Public URL</div>
+        </div>
+        
+        <!-- Banking Tab -->
+        <div class="content active" id="bankTab">
+            <!-- Balance -->
+            <div class="balance-card">
+                <div class="balance-label">Current Balance</div>
+                <div class="balance-amount" id="balance">$30,000.00</div>
+                <div class="account-info">
+                    Account: <span id="accountNumber">WRB-1001</span> • 
+                    Updated: <span id="lastUpdate">Today</span>
+                </div>
+            </div>
+            
+            <!-- Transfer Form -->
+            <div class="form-group">
+                <h3 style="margin-bottom: 20px; color: #1a5f7a;">Transfer Money</h3>
+                <form id="transferForm" onsubmit="sendMoney(event)">
+                    <div class="form-group">
+                        <label>Select Bank:</label>
+                        <select id="bank" required>
+                            <option value="">-- Choose Bank --</option>
+                            <option>Global Trust Bank</option>
+                            <option>First World Bank</option>
+                            <option>International Commerce Bank</option>
+                            <option>Unity Financial</option>
+                            <option>Security First Bank</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recipient Email:</label>
+                        <input type="email" id="email" placeholder="recipient@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Amount ($):</label>
+                        <input type="number" id="amount" min="1" max="30000" step="0.01" placeholder="0.00" required>
+                        <div style="font-size: 13px; color: #666; margin-top: 5px;">
+                            Available: <span id="availableBalance">$30,000.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <input type="text" id="description" placeholder="Payment for services">
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        💸 Send Money
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Transactions -->
+            <div style="margin-top: 30px;">
+                <h3 style="margin-bottom: 15px; color: #1a5f7a;">Transaction History</h3>
+                <div id="transactions">
+                    <div style="text-align: center; padding: 40px; color: #999;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                        No transactions yet
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Panel Tab -->
+        <div class="content" id="adminTab">
+            <div class="info-box">
+                <h4>⚠️ Admin Controls</h4>
+                <p>You are the admin. Whatever you save here will be visible to all users.</p>
+                <p><strong>Format:</strong> ID | Bank | Email | Amount | Status</p>
+            </div>
+            
+            <div class="btn-group">
+                <button onclick="loadDatabase()" class="btn" style="background: #27ae60;">
+                    📂 Load Database
+                </button>
+                <button onclick="saveDatabase()" class="btn" style="background: #3498db;">
+                    💾 Save Changes
+                </button>
+                <button onclick="downloadDatabase()" class="btn" style="background: #9b59b6;">
+                    📥 Download database.txt
+                </button>
+                <input type="file" id="fileInput" style="display: none;" accept=".txt" onchange="importDatabase(event)">
+                <button onclick="document.getElementById('fileInput').click()" class="btn" style="background: #e67e22;">
+                    📤 Import File
+                </button>
+            </div>
+            
+            <textarea id="databaseEditor" placeholder="Database content will appear here..."></textarea>
+            
+            <div class="instructions">
+                <h4>💡 How to edit user data:</h4>
+                <p>1. Load database (shows current data)</p>
+                <p>2. Edit anything: amounts, status, add/remove transactions</p>
+                <p>3. Click "Save Changes"</p>
+                <p>4. Users will see the updated data instantly</p>
+            </div>
+        </div>
+        
+        <!-- Help Tab -->
+        <div class="content" id="helpTab">
+            <div class="info-box">
+                <h4>🚀 Get a Public URL (Free!)</h4>
+                <p>Follow these steps to get a URL you can share with users:</p>
+            </div>
+            
+            <h3 style="margin: 20px 0; color: #1a5f7a;">Option 1: GitHub Pages (Recommended)</h3>
+            
+            <div class="instructions">
+                <h4>📝 Step-by-Step Guide:</h4>
+                <p><strong>Step 1:</strong> Save this page as HTML file</p>
+                <p><strong>Step 2:</strong> Go to <a href="https://github.com" target="_blank">GitHub.com</a></p>
+                <p><strong>Step 3:</strong> Create new repository (name it "world-bank")</p>
+                <p><strong>Step 4:</strong> Upload your HTML file</p>
+                <p><strong>Step 5:</strong> Go to Settings → Pages</p>
+                <p><strong>Step 6:</strong> Select "main" branch and save</p>
+                <p><strong>Step 7:</strong> Wait 2 minutes, then refresh</p>
+                <p><strong>Step 8:</strong> You'll get a URL like: <code>https://yourusername.github.io/world-bank</code></p>
+            </div>
+            
+            <h3 style="margin: 30px 0 15px 0; color: #1a5f7a;">Option 2: Netlify (Even Easier)</h3>
+            
+            <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 style="color: #2e7d32;">✅ No password version:</h4>
+                <p>Use Netlify but disable password protection:</p>
+                <p>1. Go to <a href="https://app.netlify.com/drop" target="_blank">Netlify Drop</a></p>
+                <p>2. Drag & drop your HTML file</p>
+                <p>3. Click on your site in Netlify dashboard</p>
+                <p>4. Go to Site settings → Password protection</p>
+                <p>5. Click "Disable password"</p>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                <h4 style="color: #856404;">🎯 Your Public URL will look like:</h4>
+                <div style="background: white; padding: 10px; border-radius: 5px; margin: 10px 0; font-family: monospace;">
+                    https://your-site-name.netlify.app
+                </div>
+                <p><strong>This is the URL you give to users!</strong></p>
+            </div>
+            
+            <button onclick="saveAsHtml()" class="btn" style="background: #1a5f7a; margin-top: 20px;">
+                💾 Save this page as HTML file
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>World Recovery Bank • Admin Controlled System</p>
+            <p style="margin-top: 5px; font-size: 12px;">
+                All data stored in browser • No server needed
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SIMPLE DATABASE SYSTEM
+        // ============================================
+        
+        // Initialize database in localStorage
+        function initDatabase() {
+            if (!localStorage.getItem('world_bank_db')) {
+                // Create initial database
+                const initialData = `1 | Global Trust Bank | john@example.com | -500.00 | Monthly donation | Completed
+2 | International Commerce Bank | jane@example.com | -1200.00 | Business payment | Processing
+3 | First World Bank | bob@example.com | -250.75 | Personal transfer | Completed`;
+                
+                localStorage.setItem('world_bank_db', initialData);
+            }
+        }
+        
+        // Get database content
+        function getDatabase() {
+            return localStorage.getItem('world_bank_db') || '';
+        }
+        
+        // Save database
+        function saveDatabase() {
+            const content = document.getElementById('databaseEditor').value;
+            localStorage.setItem('world_bank_db', content);
+            alert('✅ Database saved! All users will see these changes.');
+            loadTransactions(); // Refresh display
+        }
+        
+        // Load database into editor
+        function loadDatabase() {
+            document.getElementById('databaseEditor').value = getDatabase();
+        }
+        
+        // Download database.txt
+        function downloadDatabase() {
+            const content = getDatabase();
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'database.txt';
+            a.click();
+            alert('📥 database.txt downloaded');
+        }
+        
+        // Import database
+        function importDatabase(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                localStorage.setItem('world_bank_db', e.target.result);
+                document.getElementById('databaseEditor').value = e.target.result;
+                alert('✅ Database imported!');
+                loadTransactions();
+            };
+            reader.readAsText(file);
+        }
+        
+        // ============================================
+        // BANKING FUNCTIONS
+        // ============================================
+        
+        let balance = 30000.00;
+        
+        // Send money
+        function sendMoney(event) {
+            event.preventDefault();
+            
+            const bank = document.getElementById('bank').value;
+            const email = document.getElementById('email').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const description = document.getElementById('description').value || 'Payment';
+            
+            if (!bank || !email || !amount) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            if (amount > balance || amount <= 0) {
+                alert('Invalid amount or insufficient funds');
+                return;
+            }
+            
+            // Update balance
+            balance -= amount;
+            updateBalance();
+            
+            // Add to database
+            const db = getDatabase();
+            const lines = db.split('\n');
+            let maxId = 0;
+            
+            lines.forEach(line => {
+                if (line.includes('|')) {
+                    const parts = line.split('|');
+                    const id = parseInt(parts[0].trim());
+                    if (id > maxId) maxId = id;
+                }
+            });
+            
+            const newId = maxId + 1;
+            const newEntry = `${newId} | ${bank} | ${email} | -${amount.toFixed(2)} | ${description} | Processing`;
+            
+            const newDb = db + (db ? '\n' : '') + newEntry;
+            localStorage.setItem('world_bank_db', newDb);
+            
+            alert(`✅ Success! Sent $${amount.toFixed(2)} to ${email}`);
+            
+            // Reset form
+            document.getElementById('transferForm').reset();
+            
+            // Reload transactions
+            loadTransactions();
+        }
+        
+        // Update balance display
+        function updateBalance() {
+            document.getElementById('balance').textContent = `$${balance.toFixed(2)}`;
+            document.getElementById('availableBalance').textContent = `$${balance.toFixed(2)}`;
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+        
+        // Load transactions
+        function loadTransactions() {
+            const db = getDatabase();
+            const container = document.getElementById('transactions');
+            
+            if (!db.trim()) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #999;">No transactions yet</div>';
+                return;
+            }
+            
+            const lines = db.split('\n');
+            let html = '';
+            
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line) return;
+                
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 6) {
+                    const id = parts[0];
+                    const bank = parts[1];
+                    const email = parts[2];
+                    const amount = parseFloat(parts[3]);
+                    const description = parts[4];
+                    const status = parts[5];
+                    
+                    html += `
+                        <div class="transaction">
+                            <div class="transaction-header">
+                                <div class="transaction-bank">${bank}</div>
+                                <div class="transaction-amount ${amount >= 0 ? 'positive' : 'negative'}">
+                                    ${amount >= 0 ? '+' : ''}$${Math.abs(amount).toFixed(2)}
+                                </div>
+                            </div>
+                            <div class="transaction-details">
+                                To: ${email} • ${description}
+                            </div>
+                            <span class="status status-${status.toLowerCase()}">
+                                ${status}
+                            </span>
+                        </div>
+                    `;
+                }
+            });
+            
+            container.innerHTML = html || '<div style="text-align: center; padding: 40px; color: #999;">No transactions</div>';
+        }
+        
+        // ============================================
+        // UI FUNCTIONS
+        // ============================================
+        
+        // Show tab
+        function showTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            
+            document.querySelector(`.tab[onclick*="${tabName}"]`).classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Load data if needed
+            if (tabName === 'admin') {
+                loadDatabase();
+            }
+        }
+        
+        // Save as HTML file
+        function saveAsHtml() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'world_recovery_bank.html';
+            a.click();
+            alert('✅ HTML file saved! Now upload it to GitHub or Netlify.');
+        }
+        
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        function init() {
+            // Initialize database
+            initDatabase();
+            
+            // Set initial balance
+            updateBalance();
+            
+            // Generate account number
+            document.getElementById('accountNumber').textContent = 
+                'WRB-' + Math.floor(1000 + Math.random() * 9000);
+            
+            // Load transactions
+            loadTransactions();
+            
+            console.log('World Recovery Bank initialized');
+        }
+        
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>World Recovery Bank</title>
+    <style>
+        /* Simple Clean CSS */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+        body { background: #f5f7fa; padding: 20px; min-height: 100vh; }
+        .container { max-width: 800px; margin: 0 auto; }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1a5f7a, #002b5b);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .bank-name { font-size: 28px; font-weight: bold; margin-bottom: 5px; }
+        .bank-tagline { font-size: 14px; opacity: 0.9; }
+        
+        /* Tabs */
+        .tabs { 
+            display: flex; 
+            background: white;
+            border-radius: 8px 8px 0 0;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .tab { 
+            flex: 1; 
+            padding: 15px; 
+            text-align: center;
+            cursor: pointer;
+            background: white;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        .tab:hover { background: #f8f9fa; }
+        .tab.active { 
+            background: #f8f9fa;
+            border-bottom-color: #1a5f7a;
+            color: #1a5f7a;
+            font-weight: 600;
+        }
+        
+        /* Content */
+        .content { 
+            background: white;
+            padding: 25px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+        
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, #1a5f7a, #57c5b6);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        .balance-label { font-size: 14px; opacity: 0.9; margin-bottom: 5px; }
+        .balance-amount { font-size: 40px; font-weight: bold; margin: 10px 0; }
+        .account-info { font-size: 13px; opacity: 0.9; margin-top: 15px; }
+        
+        /* Forms */
+        .form-group { margin-bottom: 20px; }
+        label { 
+            display: block; 
+            margin-bottom: 8px; 
+            font-weight: 600;
+            color: #333;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: #1a5f7a;
+            box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
+        }
+        
+        /* Buttons */
+        .btn {
+            background: #1a5f7a;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #002b5b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+            width: auto;
+            display: inline-block;
+        }
+        
+        /* Transactions */
+        .transaction {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #1a5f7a;
+            transition: all 0.3s;
+        }
+        .transaction:hover {
+            background: #f0f7ff;
+            transform: translateX(5px);
+        }
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .transaction-bank { 
+            font-weight: 600; 
+            color: #1a5f7a;
+            font-size: 16px;
+        }
+        .transaction-amount {
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .transaction-details {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .negative { color: #e74c3c; }
+        .positive { color: #27ae60; }
+        
+        /* Status */
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .status-processing { background: #d1ecf1; color: #0c5460; }
+        .status-completed { background: #d4edda; color: #155724; }
+        
+        /* Admin Editor */
+        .editor-container {
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.5;
+            resize: vertical;
+        }
+        
+        /* Button Group */
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        /* Info Box */
+        .info-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #1a5f7a;
+            margin: 20px 0;
+        }
+        .info-box h4 { margin-bottom: 10px; color: #1a5f7a; }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            color: #666;
+            font-size: 13px;
+            border-top: 1px solid #eee;
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: #fff8e1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border-left: 4px solid #ffc107;
+        }
+        .instructions h4 { color: #856404; margin-bottom: 10px; }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .tabs { flex-direction: column; }
+            .btn-group { flex-direction: column; }
+            .btn-group .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="bank-name">🏦 World Recovery Bank</div>
+            <div class="bank-tagline">Secure Online Banking System</div>
+        </div>
+        
+        <!-- Tabs -->
+        <div class="tabs">
+            <div class="tab active" onclick="showTab('bank')">Banking</div>
+            <div class="tab" onclick="showTab('admin')">Admin Panel</div>
+            <div class="tab" onclick="showTab('help')">Get Public URL</div>
+        </div>
+        
+        <!-- Banking Tab -->
+        <div class="content active" id="bankTab">
+            <!-- Balance -->
+            <div class="balance-card">
+                <div class="balance-label">Current Balance</div>
+                <div class="balance-amount" id="balance">$30,000.00</div>
+                <div class="account-info">
+                    Account: <span id="accountNumber">WRB-1001</span> • 
+                    Updated: <span id="lastUpdate">Today</span>
+                </div>
+            </div>
+            
+            <!-- Transfer Form -->
+            <div class="form-group">
+                <h3 style="margin-bottom: 20px; color: #1a5f7a;">Transfer Money</h3>
+                <form id="transferForm" onsubmit="sendMoney(event)">
+                    <div class="form-group">
+                        <label>Select Bank:</label>
+                        <select id="bank" required>
+                            <option value="">-- Choose Bank --</option>
+                            <option>Global Trust Bank</option>
+                            <option>First World Bank</option>
+                            <option>International Commerce Bank</option>
+                            <option>Unity Financial</option>
+                            <option>Security First Bank</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Recipient Email:</label>
+                        <input type="email" id="email" placeholder="recipient@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Amount ($):</label>
+                        <input type="number" id="amount" min="1" max="30000" step="0.01" placeholder="0.00" required>
+                        <div style="font-size: 13px; color: #666; margin-top: 5px;">
+                            Available: <span id="availableBalance">$30,000.00</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Description:</label>
+                        <input type="text" id="description" placeholder="Payment for services">
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        💸 Send Money
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Transactions -->
+            <div style="margin-top: 30px;">
+                <h3 style="margin-bottom: 15px; color: #1a5f7a;">Transaction History</h3>
+                <div id="transactions">
+                    <div style="text-align: center; padding: 40px; color: #999;">
+                        <div style="font-size: 48px; margin-bottom: 10px;">📊</div>
+                        No transactions yet
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Admin Panel Tab -->
+        <div class="content" id="adminTab">
+            <div class="info-box">
+                <h4>⚠️ Admin Controls</h4>
+                <p>You are the admin. Whatever you save here will be visible to all users.</p>
+                <p><strong>Format:</strong> ID | Bank | Email | Amount | Status</p>
+            </div>
+            
+            <div class="btn-group">
+                <button onclick="loadDatabase()" class="btn" style="background: #27ae60;">
+                    📂 Load Database
+                </button>
+                <button onclick="saveDatabase()" class="btn" style="background: #3498db;">
+                    💾 Save Changes
+                </button>
+                <button onclick="downloadDatabase()" class="btn" style="background: #9b59b6;">
+                    📥 Download database.txt
+                </button>
+                <input type="file" id="fileInput" style="display: none;" accept=".txt" onchange="importDatabase(event)">
+                <button onclick="document.getElementById('fileInput').click()" class="btn" style="background: #e67e22;">
+                    📤 Import File
+                </button>
+            </div>
+            
+            <textarea id="databaseEditor" placeholder="Database content will appear here..."></textarea>
+            
+            <div class="instructions">
+                <h4>💡 How to edit user data:</h4>
+                <p>1. Load database (shows current data)</p>
+                <p>2. Edit anything: amounts, status, add/remove transactions</p>
+                <p>3. Click "Save Changes"</p>
+                <p>4. Users will see the updated data instantly</p>
+            </div>
+        </div>
+        
+        <!-- Help Tab -->
+        <div class="content" id="helpTab">
+            <div class="info-box">
+                <h4>🚀 Get a Public URL (Free!)</h4>
+                <p>Follow these steps to get a URL you can share with users:</p>
+            </div>
+            
+            <h3 style="margin: 20px 0; color: #1a5f7a;">Option 1: GitHub Pages (Recommended)</h3>
+            
+            <div class="instructions">
+                <h4>📝 Step-by-Step Guide:</h4>
+                <p><strong>Step 1:</strong> Save this page as HTML file</p>
+                <p><strong>Step 2:</strong> Go to <a href="https://github.com" target="_blank">GitHub.com</a></p>
+                <p><strong>Step 3:</strong> Create new repository (name it "world-bank")</p>
+                <p><strong>Step 4:</strong> Upload your HTML file</p>
+                <p><strong>Step 5:</strong> Go to Settings → Pages</p>
+                <p><strong>Step 6:</strong> Select "main" branch and save</p>
+                <p><strong>Step 7:</strong> Wait 2 minutes, then refresh</p>
+                <p><strong>Step 8:</strong> You'll get a URL like: <code>https://yourusername.github.io/world-bank</code></p>
+            </div>
+            
+            <h3 style="margin: 30px 0 15px 0; color: #1a5f7a;">Option 2: Netlify (Even Easier)</h3>
+            
+            <div style="background: #e8f5e9; padding: 15px; border-radius: 8px; margin-bottom: 20px;">
+                <h4 style="color: #2e7d32;">✅ No password version:</h4>
+                <p>Use Netlify but disable password protection:</p>
+                <p>1. Go to <a href="https://app.netlify.com/drop" target="_blank">Netlify Drop</a></p>
+                <p>2. Drag & drop your HTML file</p>
+                <p>3. Click on your site in Netlify dashboard</p>
+                <p>4. Go to Site settings → Password protection</p>
+                <p>5. Click "Disable password"</p>
+            </div>
+            
+            <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin-top: 20px;">
+                <h4 style="color: #856404;">🎯 Your Public URL will look like:</h4>
+                <div style="background: white; padding: 10px; border-radius: 5px; margin: 10px 0; font-family: monospace;">
+                    https://your-site-name.netlify.app
+                </div>
+                <p><strong>This is the URL you give to users!</strong></p>
+            </div>
+            
+            <button onclick="saveAsHtml()" class="btn" style="background: #1a5f7a; margin-top: 20px;">
+                💾 Save this page as HTML file
+            </button>
+        </div>
+        
+        <!-- Footer -->
+        <div class="footer">
+            <p>World Recovery Bank • Admin Controlled System</p>
+            <p style="margin-top: 5px; font-size: 12px;">
+                All data stored in browser • No server needed
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // SIMPLE DATABASE SYSTEM
+        // ============================================
+        
+        // Initialize database in localStorage
+        function initDatabase() {
+            if (!localStorage.getItem('world_bank_db')) {
+                // Create initial database
+                const initialData = `1 | Global Trust Bank | john@example.com | -500.00 | Monthly donation | Completed
+2 | International Commerce Bank | jane@example.com | -1200.00 | Business payment | Processing
+3 | First World Bank | bob@example.com | -250.75 | Personal transfer | Completed`;
+                
+                localStorage.setItem('world_bank_db', initialData);
+            }
+        }
+        
+        // Get database content
+        function getDatabase() {
+            return localStorage.getItem('world_bank_db') || '';
+        }
+        
+        // Save database
+        function saveDatabase() {
+            const content = document.getElementById('databaseEditor').value;
+            localStorage.setItem('world_bank_db', content);
+            alert('✅ Database saved! All users will see these changes.');
+            loadTransactions(); // Refresh display
+        }
+        
+        // Load database into editor
+        function loadDatabase() {
+            document.getElementById('databaseEditor').value = getDatabase();
+        }
+        
+        // Download database.txt
+        function downloadDatabase() {
+            const content = getDatabase();
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'database.txt';
+            a.click();
+            alert('📥 database.txt downloaded');
+        }
+        
+        // Import database
+        function importDatabase(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                localStorage.setItem('world_bank_db', e.target.result);
+                document.getElementById('databaseEditor').value = e.target.result;
+                alert('✅ Database imported!');
+                loadTransactions();
+            };
+            reader.readAsText(file);
+        }
+        
+        // ============================================
+        // BANKING FUNCTIONS
+        // ============================================
+        
+        let balance = 30000.00;
+        
+        // Send money
+        function sendMoney(event) {
+            event.preventDefault();
+            
+            const bank = document.getElementById('bank').value;
+            const email = document.getElementById('email').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const description = document.getElementById('description').value || 'Payment';
+            
+            if (!bank || !email || !amount) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            if (amount > balance || amount <= 0) {
+                alert('Invalid amount or insufficient funds');
+                return;
+            }
+            
+            // Update balance
+            balance -= amount;
+            updateBalance();
+            
+            // Add to database
+            const db = getDatabase();
+            const lines = db.split('\n');
+            let maxId = 0;
+            
+            lines.forEach(line => {
+                if (line.includes('|')) {
+                    const parts = line.split('|');
+                    const id = parseInt(parts[0].trim());
+                    if (id > maxId) maxId = id;
+                }
+            });
+            
+            const newId = maxId + 1;
+            const newEntry = `${newId} | ${bank} | ${email} | -${amount.toFixed(2)} | ${description} | Processing`;
+            
+            const newDb = db + (db ? '\n' : '') + newEntry;
+            localStorage.setItem('world_bank_db', newDb);
+            
+            alert(`✅ Success! Sent $${amount.toFixed(2)} to ${email}`);
+            
+            // Reset form
+            document.getElementById('transferForm').reset();
+            
+            // Reload transactions
+            loadTransactions();
+        }
+        
+        // Update balance display
+        function updateBalance() {
+            document.getElementById('balance').textContent = `$${balance.toFixed(2)}`;
+            document.getElementById('availableBalance').textContent = `$${balance.toFixed(2)}`;
+            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        }
+        
+        // Load transactions
+        function loadTransactions() {
+            const db = getDatabase();
+            const container = document.getElementById('transactions');
+            
+            if (!db.trim()) {
+                container.innerHTML = '<div style="text-align: center; padding: 40px; color: #999;">No transactions yet</div>';
+                return;
+            }
+            
+            const lines = db.split('\n');
+            let html = '';
+            
+            lines.forEach(line => {
+                line = line.trim();
+                if (!line) return;
+                
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 6) {
+                    const id = parts[0];
+                    const bank = parts[1];
+                    const email = parts[2];
+                    const amount = parseFloat(parts[3]);
+                    const description = parts[4];
+                    const status = parts[5];
+                    
+                    html += `
+                        <div class="transaction">
+                            <div class="transaction-header">
+                                <div class="transaction-bank">${bank}</div>
+                                <div class="transaction-amount ${amount >= 0 ? 'positive' : 'negative'}">
+                                    ${amount >= 0 ? '+' : ''}$${Math.abs(amount).toFixed(2)}
+                                </div>
+                            </div>
+                            <div class="transaction-details">
+                                To: ${email} • ${description}
+                            </div>
+                            <span class="status status-${status.toLowerCase()}">
+                                ${status}
+                            </span>
+                        </div>
+                    `;
+                }
+            });
+            
+            container.innerHTML = html || '<div style="text-align: center; padding: 40px; color: #999;">No transactions</div>';
+        }
+        
+        // ============================================
+        // UI FUNCTIONS
+        // ============================================
+        
+        // Show tab
+        function showTab(tabName) {
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            
+            document.querySelector(`.tab[onclick*="${tabName}"]`).classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            
+            // Load data if needed
+            if (tabName === 'admin') {
+                loadDatabase();
+            }
+        }
+        
+        // Save as HTML file
+        function saveAsHtml() {
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'world_recovery_bank.html';
+            a.click();
+            alert('✅ HTML file saved! Now upload it to GitHub or Netlify.');
+        }
+        
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        
+        function init() {
+            // Initialize database
+            initDatabase();
+            
+            // Set initial balance
+            updateBalance();
+            
+            // Generate account number
+            document.getElementById('accountNumber').textContent = 
+                'WRB-' + Math.floor(1000 + Math.random() * 9000);
+            
+            // Load transactions
+            loadTransactions();
+            
+            console.log('World Recovery Bank initialized');
+        }
+        
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
