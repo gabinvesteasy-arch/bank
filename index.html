@@ -9,83 +9,182 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
         }
         
         body {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
             padding: 20px;
         }
         
         .container {
+            max-width: 1200px;
+            margin: 0 auto;
             background: white;
             border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
             overflow: hidden;
-            width: 100%;
-            max-width: 500px;
+            min-height: 90vh;
         }
         
         /* Header */
         .header {
             background: linear-gradient(135deg, #1a5f7a, #002b5b);
             color: white;
-            padding: 25px;
-            text-align: center;
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
         }
         
-        .bank-name {
+        .bank-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .bank-logo {
+            font-size: 40px;
+            background: rgba(255,255,255,0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .bank-details h1 {
             font-size: 28px;
-            font-weight: bold;
             margin-bottom: 5px;
+            font-weight: 700;
         }
         
-        .bank-subtitle {
+        .bank-details p {
             opacity: 0.9;
             font-size: 14px;
         }
         
-        /* Content */
-        .content {
+        .user-info {
+            text-align: right;
+        }
+        
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .user-account {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
             padding: 30px;
         }
         
-        /* Balance Card */
-        .balance-card {
-            background: linear-gradient(135deg, #1a5f7a, #57c5b6);
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Balance Section */
+        .balance-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 25px;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(26, 95, 122, 0.2);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
         }
         
         .balance-label {
             font-size: 14px;
             opacity: 0.9;
-            margin-bottom: 5px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
         
         .balance-amount {
-            font-size: 36px;
-            font-weight: bold;
+            font-size: 48px;
+            font-weight: 700;
             margin: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
         
-        .account-info {
-            font-size: 13px;
+        .balance-edit {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .balance-edit:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        .balance-details {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 14px;
             opacity: 0.9;
-            margin-top: 15px;
+        }
+        
+        /* Transfer Section */
+        .transfer-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #1a5f7a;
+            margin-bottom: 25px;
+            font-size: 22px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #57c5b6;
         }
         
         /* Forms */
         .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
             margin-bottom: 20px;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
         }
         
         label {
@@ -93,111 +192,246 @@
             margin-bottom: 8px;
             font-weight: 600;
             color: #333;
+            font-size: 14px;
         }
         
-        input, select {
+        .form-control {
             width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
+            padding: 14px;
+            border: 2px solid #e0e0e0;
             border-radius: 8px;
             font-size: 15px;
             transition: all 0.3s;
+            background: #f8f9fa;
         }
         
-        input:focus, select:focus {
+        .form-control:focus {
             outline: none;
             border-color: #1a5f7a;
+            background: white;
             box-shadow: 0 0 0 3px rgba(26, 95, 122, 0.1);
         }
         
-        /* Button */
+        .form-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+            display: block;
+        }
+        
+        /* Buttons */
         .btn {
-            background: linear-gradient(135deg, #1a5f7a, #57c5b6);
-            color: white;
+            padding: 16px 32px;
             border: none;
-            padding: 15px;
             border-radius: 8px;
             font-size: 16px;
             font-weight: 600;
             cursor: pointer;
-            width: 100%;
             transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #1a5f7a, #57c5b6);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(26, 95, 122, 0.3);
+        }
+        
+        .btn-block {
+            width: 100%;
+            padding: 18px;
+            font-size: 16px;
             margin-top: 10px;
         }
         
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(26, 95, 122, 0.2);
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 14px;
+        }
+        
+        /* Card Details Section */
+        .card-details {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #1a5f7a;
+        }
+        
+        .card-details h4 {
+            color: #1a5f7a;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            height: fit-content;
         }
         
         /* Transactions */
         .transactions {
-            margin-top: 30px;
+            margin-top: 20px;
         }
         
         .transaction {
-            background: #f8f9fa;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 10px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
             border-left: 4px solid #1a5f7a;
             transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
         }
         
         .transaction:hover {
-            background: #f0f7ff;
             transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
         
         .transaction-header {
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
+            align-items: flex-start;
+            margin-bottom: 10px;
         }
         
         .transaction-bank {
             font-weight: 600;
             color: #1a5f7a;
+            font-size: 16px;
         }
         
         .transaction-amount {
-            font-weight: bold;
+            font-weight: 700;
             font-size: 18px;
         }
         
-        .negative {
-            color: #e74c3c;
+        .positive {
+            color: #28a745;
         }
         
-        .positive {
-            color: #27ae60;
+        .negative {
+            color: #dc3545;
         }
         
         .transaction-details {
-            font-size: 13px;
             color: #666;
-            margin-bottom: 5px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+        
+        .transaction-card {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #555;
         }
         
         /* Status */
         .status {
             display: inline-block;
-            padding: 4px 12px;
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 11px;
+            font-size: 12px;
             font-weight: 600;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
         
-        .processing {
-            background: #d1ecf1;
-            color: #0c5460;
+        .status-processing {
+            background: rgba(23, 162, 184, 0.1);
+            color: #17a2b8;
         }
         
-        .completed {
-            background: #d4edda;
-            color: #155724;
+        .status-completed {
+            background: rgba(40, 167, 69, 0.1);
+            color: #28a745;
+        }
+        
+        .status-failed {
+            background: rgba(220, 53, 69, 0.1);
+            color: #dc3545;
+        }
+        
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .stat-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #1a5f7a;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 12px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .action-btn {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #e0e0e0;
+        }
+        
+        .action-btn:hover {
+            border-color: #1a5f7a;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .action-btn i {
+            font-size: 24px;
+            color: #1a5f7a;
+            margin-bottom: 10px;
+        }
+        
+        .action-btn span {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            font-size: 14px;
         }
         
         /* Hidden Admin Panel */
@@ -208,67 +442,130 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0,0,0,0.8);
+            background: rgba(0,0,0,0.9);
             z-index: 1000;
             justify-content: center;
             align-items: center;
+            padding: 20px;
         }
         
         .admin-content {
             background: white;
-            padding: 30px;
-            border-radius: 15px;
-            width: 90%;
-            max-width: 800px;
+            padding: 40px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 900px;
             max-height: 90vh;
             overflow-y: auto;
+            position: relative;
         }
         
         .admin-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .admin-title {
+            color: #1a5f7a;
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 30px;
+            cursor: pointer;
+            color: #666;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .close-btn:hover {
+            background: #f8f9fa;
+            color: #dc3545;
         }
         
         textarea {
             width: 100%;
-            height: 300px;
-            padding: 15px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-family: monospace;
+            height: 400px;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
             font-size: 13px;
-            margin: 15px 0;
+            line-height: 1.6;
+            resize: vertical;
+            background: #f8f9fa;
         }
         
         .admin-buttons {
             display: flex;
-            gap: 10px;
+            gap: 15px;
             flex-wrap: wrap;
+            margin: 20px 0;
         }
         
         .admin-btn {
-            padding: 10px 20px;
+            padding: 12px 24px;
             border: none;
-            border-radius: 6px;
-            cursor: pointer;
+            border-radius: 8px;
             font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         
-        .save-btn {
-            background: #27ae60;
+        .btn-save {
+            background: linear-gradient(135deg, #28a745, #20c997);
             color: white;
         }
         
-        .load-btn {
-            background: #3498db;
+        .btn-load {
+            background: linear-gradient(135deg, #17a2b8, #20c997);
             color: white;
         }
         
-        .download-btn {
-            background: #9b59b6;
+        .btn-download {
+            background: linear-gradient(135deg, #6f42c1, #6610f2);
             color: white;
+        }
+        
+        .btn-import {
+            background: linear-gradient(135deg, #fd7e14, #ffc107);
+            color: black;
+        }
+        
+        .admin-info {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border-left: 4px solid #1a5f7a;
+        }
+        
+        .admin-info h4 {
+            color: #1a5f7a;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #e0e0e0;
+            background: #f8f9fa;
         }
         
         /* Message */
@@ -276,21 +573,23 @@
             position: fixed;
             top: 20px;
             right: 20px;
-            padding: 15px 20px;
-            border-radius: 8px;
+            padding: 15px 25px;
+            border-radius: 10px;
             font-weight: 600;
             animation: slideIn 0.3s ease;
             z-index: 1001;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
         }
         
         .success {
-            background: #d4edda;
+            background: linear-gradient(135deg, #d4edda, #c3e6cb);
             color: #155724;
             border-left: 4px solid #28a745;
         }
         
         .error {
-            background: #f8d7da;
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
             color: #721c24;
             border-left: 4px solid #dc3545;
         }
@@ -306,146 +605,351 @@
             }
         }
         
-        /* Footer */
-        .footer {
-            text-align: center;
-            padding: 15px;
-            color: #666;
-            font-size: 12px;
-            border-top: 1px solid #eee;
+        /* Bank Select Styling */
+        .bank-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 0;
+        }
+        
+        .bank-flag {
+            width: 24px;
+            height: 16px;
+            border-radius: 2px;
+            background: #ddd;
         }
         
         /* Responsive */
-        @media (max-width: 600px) {
-            .container {
-                max-width: 100%;
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
             }
             
-            .content {
-                padding: 20px;
+            .user-info {
+                text-align: center;
             }
             
             .balance-amount {
-                font-size: 28px;
+                font-size: 36px;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .admin-content {
+                padding: 20px;
+            }
+            
+            .admin-buttons {
+                flex-direction: column;
+            }
+            
+            .admin-btn {
+                width: 100%;
+                justify-content: center;
             }
         }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <!-- Main Banking Interface (Users see this) -->
+    <!-- Main Banking Interface -->
     <div class="container">
+        <!-- Header -->
         <div class="header">
-            <div class="bank-name">World Recovery Bank</div>
-            <div class="bank-subtitle">Secure Online Banking</div>
-        </div>
-        
-        <div class="content">
-            <!-- Balance -->
-            <div class="balance-card">
-                <div class="balance-label">Your Current Balance</div>
-                <div class="balance-amount" id="balance">$30,000.00</div>
-                <div class="account-info">
-                    Account: <span id="accountNumber">WRB-1001</span> • 
-                    Updated: <span id="lastUpdate">Today</span>
+            <div class="bank-info">
+                <div class="bank-logo">
+                    <i class="fas fa-university"></i>
+                </div>
+                <div class="bank-details">
+                    <h1>World Recovery Bank</h1>
+                    <p>Global Banking Solutions Since 2023</p>
                 </div>
             </div>
-            
-            <!-- Transfer Form -->
-            <div class="form-group">
-                <h3 style="margin-bottom: 15px; color: #1a5f7a;">Transfer Money</h3>
-                <form id="transferForm">
-                    <div class="form-group">
-                        <label>Select Bank:</label>
-                        <select id="bankSelect" required>
-                            <option value="">-- Choose Bank --</option>
-                            <option>Global Trust Bank</option>
-                            <option>First World Bank</option>
-                            <option>International Commerce Bank</option>
-                            <option>Unity Financial</option>
-                        </select>
+            <div class="user-info">
+                <div class="user-name">Welcome, Jane</div>
+                <div class="user-account">Account: WRB-7241-0095 • Premium Member</div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Column -->
+            <div>
+                <!-- Balance Section -->
+                <div class="balance-section">
+                    <div class="balance-label">Current Balance</div>
+                    <div class="balance-amount">
+                        <span id="balanceAmount">$0.00</span>
+                        <button class="balance-edit" onclick="editBalance()">
+                            <i class="fas fa-edit"></i> Edit Balance
+                        </button>
+                    </div>
+                    <div class="balance-details">
+                        <div>Available Credit: $10,000.00</div>
+                        <div>Last Updated: <span id="lastUpdate">Today</span></div>
+                    </div>
+                </div>
+                
+                <!-- Transfer Section -->
+                <div class="transfer-section">
+                    <div class="section-title">
+                        <i class="fas fa-exchange-alt"></i>
+                        Transfer Money
                     </div>
                     
-                    <div class="form-group">
-                        <label>Recipient Email:</label>
-                        <input type="email" id="email" placeholder="recipient@example.com" required>
+                    <form id="transferForm">
+                        <!-- Bank Selection -->
+                        <div class="form-group">
+                            <label for="bankSelect">Select Bank or Enter Custom Bank:</label>
+                            <select id="bankSelect" class="form-control" onchange="handleBankSelect()">
+                                <option value="">-- Select a Bank --</option>
+                                <optgroup label="Australia">
+                                    <option value="Commonwealth Bank of Australia">Commonwealth Bank of Australia</option>
+                                    <option value="Westpac Banking Corporation">Westpac Banking Corporation</option>
+                                    <option value="ANZ Bank">ANZ Bank</option>
+                                    <option value="National Australia Bank">National Australia Bank</option>
+                                </optgroup>
+                                <optgroup label="Canada">
+                                    <option value="Royal Bank of Canada">Royal Bank of Canada</option>
+                                    <option value="Toronto-Dominion Bank">Toronto-Dominion Bank</option>
+                                    <option value="Bank of Nova Scotia">Bank of Nova Scotia</option>
+                                    <option value="Bank of Montreal">Bank of Montreal</option>
+                                </optgroup>
+                                <optgroup label="United States">
+                                    <option value="JPMorgan Chase Bank">JPMorgan Chase Bank</option>
+                                    <option value="Bank of America">Bank of America</option>
+                                    <option value="Wells Fargo Bank">Wells Fargo Bank</option>
+                                    <option value="Citibank">Citibank</option>
+                                </optgroup>
+                                <optgroup label="International">
+                                    <option value="HSBC Bank">HSBC Bank</option>
+                                    <option value="Standard Chartered Bank">Standard Chartered Bank</option>
+                                    <option value="Deutsche Bank">Deutsche Bank</option>
+                                    <option value="BNP Paribas">BNP Paribas</option>
+                                </optgroup>
+                                <option value="custom">-- Enter Custom Bank --</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Custom Bank Input -->
+                        <div class="form-group" id="customBankGroup" style="display: none;">
+                            <label for="customBank">Bank Name:</label>
+                            <input type="text" id="customBank" class="form-control" placeholder="Enter bank name">
+                        </div>
+                        
+                        <!-- Recipient Details -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="recipientName">Recipient Name:</label>
+                                <input type="text" id="recipientName" class="form-control" placeholder="Full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="recipientEmail">Recipient Email:</label>
+                                <input type="email" id="recipientEmail" class="form-control" placeholder="email@example.com" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Bank Account Details -->
+                        <div class="card-details">
+                            <h4><i class="fas fa-credit-card"></i> Bank Account Details</h4>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="accountNumber">Account Number:</label>
+                                    <input type="text" id="accountNumber" class="form-control" placeholder="XXXX-XXXX-XXXX-XXXX" required>
+                                    <span class="form-hint">Enter the recipient's account number</span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="routingNumber">Routing/Sort Code:</label>
+                                    <input type="text" id="routingNumber" class="form-control" placeholder="000000000" required>
+                                    <span class="form-hint">Bank routing/sort code</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Card Details -->
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cardNumber">Card Number:</label>
+                                    <input type="text" id="cardNumber" class="form-control" placeholder="XXXX XXXX XXXX XXXX" required>
+                                    <span class="form-hint">Debit/Credit card number</span>
+                                </div>
+                                <div class="form-group">
+                                    <label>Card Expiry & CVV:</label>
+                                    <div style="display: flex; gap: 10px;">
+                                        <input type="text" id="cardExpiry" class="form-control" placeholder="MM/YY" style="flex: 1;" required>
+                                        <input type="text" id="cardCVV" class="form-control" placeholder="CVV" style="width: 100px;" required>
+                                    </div>
+                                    <span class="form-hint">Expiry date and security code</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Amount and Description -->
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="amount">Amount ($):</label>
+                                <input type="number" id="amount" class="form-control" min="1" step="0.01" placeholder="0.00" required>
+                                <span class="form-hint">Available: <span id="availableBalance">$0.00</span></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="description">Description:</label>
+                                <input type="text" id="description" class="form-control" placeholder="Payment for services">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i class="fas fa-paper-plane"></i> Send Money Now
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Transaction History -->
+                <div class="transfer-section">
+                    <div class="section-title">
+                        <i class="fas fa-history"></i>
+                        Transaction History
                     </div>
-                    
-                    <div class="form-group">
-                        <label>Amount ($):</label>
-                        <input type="number" id="amount" min="1" max="30000" step="0.01" placeholder="0.00" required>
-                        <div style="font-size: 13px; color: #666; margin-top: 5px;">
-                            Available: <span id="availableBalance">$30,000.00</span>
+                    <div id="transactionsList">
+                        <div style="text-align: center; padding: 50px; color: #999;">
+                            <i class="fas fa-exchange-alt" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                            <p>No transactions yet</p>
                         </div>
                     </div>
-                    
-                    <div class="form-group">
-                        <label>Description:</label>
-                        <input type="text" id="description" placeholder="Payment for services">
-                    </div>
-                    
-                    <button type="submit" class="btn">Send Money</button>
-                </form>
+                </div>
             </div>
             
-            <!-- Transactions -->
-            <div class="transactions">
-                <h3 style="margin-bottom: 15px; color: #1a5f7a;">Transaction History</h3>
-                <div id="transactionsList">
-                    <div class="transaction" style="text-align: center; color: #999;">
-                        No transactions yet
+            <!-- Right Column - Sidebar -->
+            <div class="sidebar">
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalSent">$0</div>
+                        <div class="stat-label">Total Sent</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="processingCount">0</div>
+                        <div class="stat-label">Processing</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="completedCount">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="transactionsCount">0</div>
+                        <div class="stat-label">Total</div>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <h4 style="color: #1a5f7a; margin-bottom: 15px; font-size: 16px;">
+                    <i class="fas fa-bolt"></i> Quick Actions
+                </h4>
+                <div class="quick-actions">
+                    <div class="action-btn" onclick="showDepositForm()">
+                        <i class="fas fa-money-check-alt"></i>
+                        <span>Deposit</span>
+                    </div>
+                    <div class="action-btn" onclick="showWithdrawForm()">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <span>Withdraw</span>
+                    </div>
+                    <div class="action-btn" onclick="showHistory()">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Reports</span>
+                    </div>
+                    <div class="action-btn" onclick="showSupport()">
+                        <i class="fas fa-headset"></i>
+                        <span>Support</span>
+                    </div>
+                </div>
+                
+                <!-- Recent Banks -->
+                <div style="margin-top: 30px;">
+                    <h4 style="color: #1a5f7a; margin-bottom: 15px; font-size: 16px;">
+                        <i class="fas fa-building"></i> Recent Banks
+                    </h4>
+                    <div id="recentBanks" style="color: #666; font-size: 14px;">
+                        <p>No recent banks</p>
                     </div>
                 </div>
             </div>
         </div>
         
+        <!-- Footer -->
         <div class="footer">
-            World Recovery Bank • Member FDIC
+            <p>© 2023 World Recovery Bank. All rights reserved.</p>
+            <p style="margin-top: 5px; font-size: 12px; color: #888;">
+                Member FDIC • Secure Banking • 24/7 Customer Support
+            </p>
         </div>
     </div>
     
-    <!-- Hidden Admin Panel (Only you can access via secret key) -->
+    <!-- Hidden Admin Panel -->
     <div class="admin-panel" id="adminPanel">
         <div class="admin-content">
             <div class="admin-header">
-                <h2 style="color: #1a5f7a;">🔐 Admin Controls</h2>
-                <button onclick="hideAdmin()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #666;">
-                    ×
-                </button>
+                <div class="admin-title">
+                    <i class="fas fa-user-shield"></i> Admin Controls
+                </div>
+                <button class="close-btn" onclick="hideAdmin()">×</button>
             </div>
             
-            <p style="margin-bottom: 15px; color: #666;">
-                You are the admin. Edit the database below. Whatever you save here will be visible to all users.
+            <p style="margin-bottom: 20px; color: #666; line-height: 1.6;">
+                <strong>You are the administrator.</strong> Edit the database below to update user balances, 
+                transaction statuses, and all banking data. Changes are applied immediately to all users.
             </p>
             
             <div class="admin-buttons">
-                <button class="admin-btn load-btn" onclick="loadDatabase()">📂 Load Database</button>
-                <button class="admin-btn save-btn" onclick="saveDatabase()">💾 Save Changes</button>
-                <button class="admin-btn download-btn" onclick="downloadDatabase()">📥 Download database.txt</button>
+                <button class="admin-btn btn-load" onclick="loadDatabase()">
+                    <i class="fas fa-sync-alt"></i> Load Database
+                </button>
+                <button class="admin-btn btn-save" onclick="saveDatabase()">
+                    <i class="fas fa-save"></i> Save Changes
+                </button>
+                <button class="admin-btn btn-download" onclick="downloadDatabase()">
+                    <i class="fas fa-download"></i> Download database.txt
+                </button>
                 <input type="file" id="importFile" style="display: none;" accept=".txt" onchange="importDatabase(event)">
-                <button class="admin-btn" onclick="document.getElementById('importFile').click()" style="background: #e67e22; color: white;">📤 Import File</button>
+                <button class="admin-btn btn-import" onclick="document.getElementById('importFile').click()">
+                    <i class="fas fa-upload"></i> Import File
+                </button>
             </div>
             
-            <textarea id="databaseEditor" placeholder="Database content will appear here..."></textarea>
+            <textarea id="databaseEditor" placeholder="Loading database..."></textarea>
             
-            <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin-top: 15px;">
-                <h4 style="margin-bottom: 10px; color: #1a5f7a;">📝 Database Format</h4>
-                <p style="font-family: monospace; font-size: 12px; margin-bottom: 5px;">
-                    ID | Bank | Email | Amount | Description | Status
+            <div class="admin-info">
+                <h4><i class="fas fa-info-circle"></i> Database Format</h4>
+                <p style="font-family: monospace; font-size: 12px; margin-bottom: 10px;">
+                    ID | Date | Time | Bank | Recipient | Email | Account No | Card No | Expiry | CVV | Amount | Description | Status | Balance
                 </p>
-                <p style="font-family: monospace; font-size: 12px;">
-                    1 | Global Trust Bank | john@example.com | -500.00 | Payment | Completed
+                <p style="font-size: 13px; color: #555;">
+                    • Edit the "Balance" field to change Jane's current balance<br>
+                    • Change "Status" from Processing to Completed<br>
+                    • All card/bank details are stored securely in the database<br>
+                    • Changes apply immediately to all users
                 </p>
             </div>
             
             <div class="admin-buttons" style="margin-top: 20px;">
-                <button onclick="updateAllStatus('Completed')" style="background: #27ae60; color: white; padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer;">
-                    Mark All as Completed
+                <button onclick="updateAllStatus('Completed')" style="background: #28a745; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;">
+                    <i class="fas fa-check-circle"></i> Mark All as Completed
                 </button>
-                <button onclick="updateAllStatus('Processing')" style="background: #3498db; color: white; padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer;">
-                    Mark All as Processing
+                <button onclick="updateAllStatus('Processing')" style="background: #17a2b8; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;">
+                    <i class="fas fa-sync-alt"></i> Mark All as Processing
                 </button>
-                <button onclick="addSampleData()" style="background: #f39c12; color: white; padding: 10px 15px; border: none; border-radius: 6px; cursor: pointer;">
-                    Add Sample Data
+                <button onclick="setJaneBalance(10000)" style="background: #6f42c1; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;">
+                    <i class="fas fa-dollar-sign"></i> Set Jane Balance: $10,000
+                </button>
+                <button onclick="setJaneBalance(50000)" style="background: #fd7e14; color: white; padding: 12px 24px; border: none; border-radius: 8px; cursor: pointer;">
+                    <i class="fas fa-money-bill-wave"></i> Set Jane Balance: $50,000
                 </button>
             </div>
         </div>
@@ -453,41 +957,41 @@
 
     <script>
         // ============================================
-        // DATABASE SYSTEM (Only admin can access)
+        // DATABASE SYSTEM
         // ============================================
         
-        // SECRET ADMIN KEY (change this to your own secret)
         const ADMIN_KEY = "admin123";
+        let currentBalance = 0;
         
-        // Initialize database
+        // Initialize database with Jane's account
         function initDatabase() {
-            if (!localStorage.getItem('wrb_db')) {
-                const initialData = `ID | Bank | Email | Amount | Description | Status
-1 | Global Trust Bank | john@example.com | -500.00 | Monthly donation | Completed
-2 | International Commerce Bank | jane@example.com | -1200.00 | Business payment | Processing
-3 | First World Bank | bob@example.com | -250.75 | Personal transfer | Completed`;
+            if (!localStorage.getItem('wrb_full_db')) {
+                const initialData = `ID | Date | Time | Bank | Recipient | Email | Account No | Card No | Expiry | CVV | Amount | Description | Status | Balance
+1 | 2023-11-15 | 14:30 | Commonwealth Bank of Australia | John Smith | john.smith@email.com | 1234-5678-9012-3456 | 4532-8765-1234-5678 | 12/25 | 123 | -500.00 | Business payment | Completed | 500.00
+2 | 2023-11-16 | 09:15 | Royal Bank of Canada | Sarah Johnson | sarah.j@example.com | 9876-5432-1098-7654 | 5123-4567-8901-2345 | 08/24 | 456 | -1200.00 | Invoice #INV-2023-001 | Processing | 1200.00`;
                 
-                localStorage.setItem('wrb_db', initialData);
+                localStorage.setItem('wrb_full_db', initialData);
+                updateBalanceFromDB();
             }
         }
         
         // Get database
         function getDatabase() {
-            return localStorage.getItem('wrb_db') || '';
+            return localStorage.getItem('wrb_full_db') || '';
         }
         
         // Save database
         function saveDatabase() {
             const content = document.getElementById('databaseEditor').value;
-            localStorage.setItem('wrb_db', content);
+            localStorage.setItem('wrb_full_db', content);
             showMessage('✅ Database saved! All users will see updates.', 'success');
-            updateUserInterface();
+            updateUI();
         }
         
         // Load database into editor
         function loadDatabase() {
             document.getElementById('databaseEditor').value = getDatabase();
-            showMessage('📂 Database loaded', 'success');
+            showMessage('📂 Database loaded into editor', 'success');
         }
         
         // Download database.txt
@@ -497,9 +1001,9 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = 'database.txt';
+            a.download = 'world_bank_database.txt';
             a.click();
-            showMessage('📥 database.txt downloaded', 'success');
+            showMessage('📥 database.txt downloaded to your computer', 'success');
         }
         
         // Import database
@@ -509,10 +1013,10 @@
             
             const reader = new FileReader();
             reader.onload = function(e) {
-                localStorage.setItem('wrb_db', e.target.result);
+                localStorage.setItem('wrb_full_db', e.target.result);
                 document.getElementById('databaseEditor').value = e.target.result;
-                showMessage('✅ Database imported', 'success');
-                updateUserInterface();
+                showMessage('✅ Database imported successfully', 'success');
+                updateUI();
             };
             reader.readAsText(file);
         }
@@ -526,65 +1030,125 @@
             for (let i = 0; i < lines.length; i++) {
                 let line = lines[i];
                 if (line.includes('|') && !line.includes('ID |')) {
-                    const parts = line.split('|');
-                    if (parts.length >= 6) {
-                        parts[5] = ' ' + newStatus;
-                        line = parts.join('|');
+                    const parts = line.split('|').map(p => p.trim());
+                    if (parts.length >= 14) {
+                        parts[12] = newStatus;
+                        line = parts.join(' | ');
                     }
                 }
                 newContent += line + '\n';
             }
             
-            localStorage.setItem('wrb_db', newContent.trim());
+            localStorage.setItem('wrb_full_db', newContent.trim());
             document.getElementById('databaseEditor').value = newContent.trim();
-            showMessage(`✅ All statuses set to ${newStatus}`, 'success');
-            updateUserInterface();
+            showMessage(`✅ All statuses updated to ${newStatus}`, 'success');
+            updateUI();
         }
         
-        // Add sample data
-        function addSampleData() {
-            const sampleData = `4 | Unity Financial | sarah@example.com | -750.50 | Invoice payment | Completed
-5 | Security First Bank | mike@example.com | -1500.00 | Loan repayment | Processing
-6 | Global Trust Bank | emma@example.com | -320.25 | Shopping | Completed`;
+        // Set Jane's balance
+        function setJaneBalance(amount) {
+            let content = getDatabase();
+            const lines = content.split('\n');
+            let newContent = '';
             
-            const currentDb = getDatabase();
-            const newDb = currentDb + '\n' + sampleData;
-            localStorage.setItem('wrb_db', newDb);
-            document.getElementById('databaseEditor').value = newDb;
-            showMessage('✅ Sample data added', 'success');
-            updateUserInterface();
+            // Find and update balance in all transactions
+            for (let i = 0; i < lines.length; i++) {
+                let line = lines[i];
+                if (line.includes('|') && !line.includes('ID |')) {
+                    const parts = line.split('|').map(p => p.trim());
+                    if (parts.length >= 14) {
+                        parts[13] = amount.toFixed(2);
+                        line = parts.join(' | ');
+                    }
+                }
+                newContent += line + '\n';
+            }
+            
+            localStorage.setItem('wrb_full_db', newContent.trim());
+            document.getElementById('databaseEditor').value = newContent.trim();
+            showMessage(`✅ Jane's balance set to $${amount.toFixed(2)}`, 'success');
+            updateUI();
+        }
+        
+        // Update balance from database
+        function updateBalanceFromDB() {
+            const db = getDatabase();
+            const lines = db.split('\n');
+            
+            // Get the latest balance from the last transaction
+            for (let i = lines.length - 1; i >= 0; i--) {
+                const line = lines[i];
+                if (line.includes('|') && !line.includes('ID |')) {
+                    const parts = line.split('|').map(p => p.trim());
+                    if (parts.length >= 14) {
+                        currentBalance = parseFloat(parts[13]) || 0;
+                        break;
+                    }
+                }
+            }
         }
         
         // ============================================
-        // USER BANKING FUNCTIONS
+        // BANKING FUNCTIONS
         // ============================================
         
-        let userBalance = 30000.00;
+        // Handle bank selection
+        function handleBankSelect() {
+            const select = document.getElementById('bankSelect');
+            const customGroup = document.getElementById('customBankGroup');
+            
+            if (select.value === 'custom') {
+                customGroup.style.display = 'block';
+            } else {
+                customGroup.style.display = 'none';
+            }
+        }
         
         // Send money
         function sendMoney(event) {
             event.preventDefault();
             
-            const bank = document.getElementById('bankSelect').value;
-            const email = document.getElementById('email').value;
-            const amount = parseFloat(document.getElementById('amount').value);
-            const description = document.getElementById('description').value || 'Payment';
+            // Get bank name
+            const bankSelect = document.getElementById('bankSelect');
+            let bankName;
             
-            if (!bank || !email || !amount) {
+            if (bankSelect.value === 'custom') {
+                bankName = document.getElementById('customBank').value;
+                if (!bankName.trim()) {
+                    showMessage('Please enter bank name', 'error');
+                    return;
+                }
+            } else {
+                bankName = bankSelect.value;
+                if (!bankName) {
+                    showMessage('Please select a bank', 'error');
+                    return;
+                }
+            }
+            
+            // Get form data
+            const recipientName = document.getElementById('recipientName').value;
+            const recipientEmail = document.getElementById('recipientEmail').value;
+            const accountNumber = document.getElementById('accountNumber').value;
+            const routingNumber = document.getElementById('routingNumber').value;
+            const cardNumber = document.getElementById('cardNumber').value;
+            const cardExpiry = document.getElementById('cardExpiry').value;
+            const cardCVV = document.getElementById('cardCVV').value;
+            const amount = parseFloat(document.getElementById('amount').value);
+            const description = document.getElementById('description').value || 'Money transfer';
+            
+            // Validation
+            if (!recipientName || !recipientEmail || !accountNumber || !cardNumber || !cardExpiry || !cardCVV || !amount) {
                 showMessage('Please fill all required fields', 'error');
                 return;
             }
             
-            if (amount > userBalance || amount <= 0) {
+            if (amount > currentBalance || amount <= 0) {
                 showMessage('Invalid amount or insufficient funds', 'error');
                 return;
             }
             
-            // Update balance
-            userBalance -= amount;
-            updateBalance();
-            
-            // Add to database
+            // Generate new transaction ID
             const db = getDatabase();
             const lines = db.split('\n');
             let maxId = 0;
@@ -598,70 +1162,97 @@
             });
             
             const newId = maxId + 1;
-            const newEntry = `${newId} | ${bank} | ${email} | -${amount.toFixed(2)} | ${description} | Processing`;
+            const now = new Date();
+            const date = now.toISOString().split('T')[0];
+            const time = now.toTimeString().split(' ')[0].substring(0, 5);
             
+            // Update balance
+            const newBalance = (currentBalance - amount).toFixed(2);
+            
+            // Create new transaction entry
+            const newEntry = `${newId} | ${date} | ${time} | ${bankName} | ${recipientName} | ${recipientEmail} | ${accountNumber} | ${cardNumber} | ${cardExpiry} | ${cardCVV} | -${amount.toFixed(2)} | ${description} | Processing | ${newBalance}`;
+            
+            // Add to database
             const newDb = db + '\n' + newEntry;
-            localStorage.setItem('wrb_db', newDb);
+            localStorage.setItem('wrb_full_db', newDb);
             
-            showMessage(`✅ $${amount.toFixed(2)} sent to ${email}`, 'success');
+            // Update UI
+            currentBalance = parseFloat(newBalance);
+            updateUI();
             
-            // Reset form and update UI
+            showMessage(`✅ $${amount.toFixed(2)} sent to ${recipientName} at ${bankName}`, 'success');
+            
+            // Reset form
             document.getElementById('transferForm').reset();
-            updateUserInterface();
+            document.getElementById('customBankGroup').style.display = 'none';
         }
         
-        // Update balance
-        function updateBalance() {
-            // Calculate from database
-            const db = getDatabase();
-            const lines = db.split('\n');
-            let calculatedBalance = 30000.00;
+        // Edit balance (admin function)
+        function editBalance() {
+            const newBalance = prompt('Enter new balance for Jane:', currentBalance.toFixed(2));
+            if (newBalance !== null && !isNaN(parseFloat(newBalance))) {
+                setJaneBalance(parseFloat(newBalance));
+            }
+        }
+        
+        // ============================================
+        // UI FUNCTIONS
+        // ============================================
+        
+        // Update all UI elements
+        function updateUI() {
+            updateBalanceFromDB();
             
-            lines.forEach(line => {
-                if (line.includes('|') && !line.includes('ID |')) {
-                    const parts = line.split('|');
-                    if (parts.length >= 4) {
-                        const amount = parseFloat(parts[3].trim());
-                        if (!isNaN(amount)) {
-                            calculatedBalance += amount;
-                        }
-                    }
-                }
-            });
-            
-            userBalance = calculatedBalance;
-            
-            document.getElementById('balance').textContent = `$${userBalance.toFixed(2)}`;
-            document.getElementById('availableBalance').textContent = `$${userBalance.toFixed(2)}`;
+            // Update balance display
+            document.getElementById('balanceAmount').textContent = `$${currentBalance.toFixed(2)}`;
+            document.getElementById('availableBalance').textContent = `$${currentBalance.toFixed(2)}`;
             document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            // Load transactions
+            loadTransactions();
+            
+            // Update stats
+            updateStats();
         }
         
-        // Load transactions for users
+        // Load and display transactions
         function loadTransactions() {
             const db = getDatabase();
             const container = document.getElementById('transactionsList');
+            const lines = db.split('\n');
             
-            if (!db.trim() || db.split('\n').length <= 1) {
-                container.innerHTML = '<div class="transaction" style="text-align: center; color: #999;">No transactions yet</div>';
+            if (lines.length <= 1) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 50px; color: #999;">
+                        <i class="fas fa-exchange-alt" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                        <p>No transactions yet</p>
+                    </div>
+                `;
                 return;
             }
             
-            const lines = db.split('\n');
             let html = '';
-            let hasTransactions = false;
+            let transactionCount = 0;
             
-            for (let i = 1; i < lines.length; i++) {
+            // Start from 1 to skip header, show latest first
+            for (let i = Math.min(lines.length - 1, 10); i >= 1; i--) {
                 const line = lines[i].trim();
                 if (!line) continue;
                 
                 const parts = line.split('|').map(p => p.trim());
-                if (parts.length >= 6) {
-                    hasTransactions = true;
-                    const bank = parts[1];
-                    const email = parts[2];
-                    const amount = parseFloat(parts[3]);
-                    const description = parts[4];
-                    const status = parts[5];
+                if (parts.length >= 14) {
+                    transactionCount++;
+                    const id = parts[0];
+                    const date = parts[1];
+                    const time = parts[2];
+                    const bank = parts[3];
+                    const recipient = parts[4];
+                    const email = parts[5];
+                    const accountNo = parts[6];
+                    const cardNo = parts[7].substring(0, 4) + ' **** **** ' + parts[7].substring(parts[7].length - 4);
+                    const amount = parseFloat(parts[11]);
+                    const description = parts[12];
+                    const status = parts[13];
                     
                     html += `
                         <div class="transaction">
@@ -672,28 +1263,68 @@
                                 </div>
                             </div>
                             <div class="transaction-details">
-                                To: ${email}<br>${description}
+                                <strong>To:</strong> ${recipient} (${email})<br>
+                                <strong>Date:</strong> ${date} ${time}<br>
+                                <strong>Description:</strong> ${description}
                             </div>
-                            <span class="status ${status.toLowerCase()}">${status}</span>
+                            <div class="transaction-card">
+                                <strong>Account:</strong> ${accountNo.substring(0, 4)} **** **** ${accountNo.substring(accountNo.length - 4)}<br>
+                                <strong>Card:</strong> ${cardNo} • Exp: ${parts[9]} • CVV: ***
+                            </div>
+                            <span class="status status-${status.toLowerCase()}">${status}</span>
                         </div>
                     `;
                 }
             }
             
-            container.innerHTML = hasTransactions ? html : '<div class="transaction" style="text-align: center; color: #999;">No transactions yet</div>';
+            container.innerHTML = html || `
+                <div style="text-align: center; padding: 50px; color: #999;">
+                    <i class="fas fa-exchange-alt" style="font-size: 48px; margin-bottom: 20px; opacity: 0.3;"></i>
+                    <p>No transactions found</p>
+                </div>
+            `;
         }
         
-        // Update entire user interface
-        function updateUserInterface() {
-            updateBalance();
-            loadTransactions();
+        // Update statistics
+        function updateStats() {
+            const db = getDatabase();
+            const lines = db.split('\n');
+            
+            let totalSent = 0;
+            let processing = 0;
+            let completed = 0;
+            let totalTransactions = 0;
+            
+            for (let i = 1; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (!line) continue;
+                
+                const parts = line.split('|').map(p => p.trim());
+                if (parts.length >= 14) {
+                    totalTransactions++;
+                    const amount = parseFloat(parts[11]);
+                    const status = parts[13];
+                    
+                    if (amount < 0) {
+                        totalSent += Math.abs(amount);
+                    }
+                    
+                    if (status === 'Processing') processing++;
+                    if (status === 'Completed') completed++;
+                }
+            }
+            
+            document.getElementById('totalSent').textContent = `$${totalSent.toFixed(0)}`;
+            document.getElementById('processingCount').textContent = processing;
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('transactionsCount').textContent = totalTransactions;
         }
         
         // ============================================
-        // ADMIN ACCESS FUNCTIONS (HIDDEN)
+        // ADMIN ACCESS FUNCTIONS
         // ============================================
         
-        // Show admin panel (hidden from users)
+        // Show admin panel
         function showAdmin() {
             const key = prompt("Enter admin key:");
             if (key === ADMIN_KEY) {
@@ -710,6 +1341,26 @@
         }
         
         // ============================================
+        // QUICK ACTION FUNCTIONS
+        // ============================================
+        
+        function showDepositForm() {
+            alert('Deposit feature would open here. As admin, you can add deposit transactions in the database.');
+        }
+        
+        function showWithdrawForm() {
+            alert('Withdraw feature would open here. As admin, you can add withdrawal transactions in the database.');
+        }
+        
+        function showHistory() {
+            alert('Reports feature would open here. All data is available in the database.');
+        }
+        
+        function showSupport() {
+            alert('Support: Contact admin for assistance with transactions.');
+        }
+        
+        // ============================================
         // UTILITY FUNCTIONS
         // ============================================
         
@@ -723,7 +1374,7 @@
             setTimeout(() => {
                 message.style.animation = 'slideIn 0.3s ease reverse';
                 setTimeout(() => message.remove(), 300);
-            }, 3000);
+            }, 5000);
         }
         
         // ============================================
@@ -734,21 +1385,22 @@
             // Initialize database
             initDatabase();
             
-            // Set up event listener
+            // Set up event listeners
             document.getElementById('transferForm').addEventListener('submit', sendMoney);
             
-            // Generate account number
-            document.getElementById('accountNumber').textContent = 
-                'WRB-' + Math.floor(1000 + Math.random() * 9000);
-            
             // Initial UI update
-            updateUserInterface();
+            updateUI();
             
-            // Add hidden admin access (triple-click anywhere to access)
+            // Add hidden admin access (triple-click anywhere)
             let clickCount = 0;
             let lastClickTime = 0;
             
             document.addEventListener('click', function(e) {
+                // Ignore clicks on form elements
+                if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT' || e.target.tagName === 'BUTTON') {
+                    return;
+                }
+                
                 const currentTime = new Date().getTime();
                 
                 if (currentTime - lastClickTime > 1000) {
@@ -764,8 +1416,8 @@
                 }
             });
             
-            console.log('World Recovery Bank loaded');
-            console.log('Admin access: Triple-click anywhere, then enter admin key');
+            console.log('World Recovery Bank initialized');
+            console.log('Admin access: Triple-click anywhere (not on buttons), then enter admin key: admin123');
         }
         
         // Start when page loads
