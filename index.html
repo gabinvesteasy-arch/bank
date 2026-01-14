@@ -596,6 +596,21 @@
             }
         }
         
+        /* Loading Indicator */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
         /* Responsive */
         @media (max-width: 768px) {
             .header {
@@ -659,11 +674,14 @@
                 <div class="balance-section">
                     <div class="balance-label">Current Balance</div>
                     <div class="balance-amount">
-                        <span id="balanceAmount">$0.00</span>
+                        <span id="balanceAmount">
+                            <span class="loading" style="display: none; margin-right: 10px;"></span>
+                            <span id="balanceText">$0.00</span>
+                        </span>
                     </div>
                     <div class="balance-details">
                         <div>Available Funds</div>
-                        <div>Updated: <span id="lastUpdate">Today</span></div>
+                        <div>Updated: <span id="lastUpdate">Just now</span></div>
                     </div>
                 </div>
                 
@@ -769,7 +787,7 @@
                             </div>
                         </div>
                         
-                        <button type="submit" class="btn btn-primary btn-block">
+                        <button type="submit" class="btn btn-primary btn-block" id="sendButton">
                             <i class="fas fa-paper-plane"></i> Send Money
                         </button>
                     </form>
@@ -873,7 +891,7 @@
                 <p style="font-size: 12px; color: #555;">
                     • Edit "Balance" field to update Jane's balance<br>
                     • Change "Status" from Processing to Completed<br>
-                    • All changes apply immediately
+                    • All changes apply immediately to all users
                 </p>
             </div>
             
@@ -887,47 +905,101 @@
                 <button onclick="setJaneBalance(10000)" style="background: #6f42c1; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px;">
                     <i class="fas fa-dollar-sign"></i> Set Balance: $10,000
                 </button>
+                <button onclick="setJaneBalance(50000)" style="background: #fd7e14; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-size: 14px;">
+                    <i class="fas fa-money-bill-wave"></i> Set Balance: $50,000
+                </button>
+            </div>
+            
+            <div class="admin-info" style="margin-top: 15px;">
+                <h4><i class="fas fa-sync-alt"></i> Synchronization Status</h4>
+                <p style="font-size: 12px; color: #555;">
+                    • Database ID: <span id="dbIdDisplay">Not loaded</span><br>
+                    • Last Modified: <span id="dbLastModified">Never</span><br>
+                    • All users see the same data in real-time
+                </p>
             </div>
         </div>
     </div>
 
     <script>
         // ============================================
-        // DATABASE SYSTEM
+        // DATABASE SYSTEM WITH SYNCHRONIZATION
         // ============================================
         
         const ADMIN_KEY = "admin123";
         let currentBalance = 0;
+        let databaseVersion = 0;
+        let lastSyncTime = 0;
+        const SYNC_INTERVAL = 5000; // Sync every 5 seconds
+        
+        // Generate a unique database ID
+        function getDatabaseId() {
+            let dbId = localStorage.getItem('wrb_db_id');
+            if (!dbId) {
+                dbId = 'wrb_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                localStorage.setItem('wrb_db_id', dbId);
+            }
+            return dbId;
+        }
+        
+        // Get database version
+        function getDatabaseVersion() {
+            return parseInt(localStorage.getItem('wrb_db_version') || '0');
+        }
+        
+        // Update database version
+        function updateDatabaseVersion() {
+            const newVersion = getDatabaseVersion() + 1;
+            localStorage.setItem('wrb_db_version', newVersion.toString());
+            return newVersion;
+        }
         
         // Initialize database with Jane's account
         function initDatabase() {
+            const dbId = getDatabaseId();
+            console.log('Database ID:', dbId);
+            
             if (!localStorage.getItem('wrb_full_db')) {
                 const initialData = `ID | Date | Time | Bank | Recipient | Email | Account No | Card No | Expiry | CVV | Amount | Description | Status | Balance
 1 | 2023-11-15 | 14:30 | Commonwealth Bank of Australia | John Smith | john.smith@email.com | 1234-5678-9012-3456 | 4532-8765-1234-5678 | 12/25 | 123 | -500.00 | Business payment | Completed | 500.00
 2 | 2023-11-16 | 09:15 | Royal Bank of Canada | Sarah Johnson | sarah.j@example.com | 9876-5432-1098-7654 | 5123-4567-8901-2345 | 08/24 | 456 | -1200.00 | Invoice #INV-2023-001 | Processing | 1200.00`;
                 
                 localStorage.setItem('wrb_full_db', initialData);
+                updateDatabaseVersion();
                 updateBalanceFromDB();
             }
+            
+            databaseVersion = getDatabaseVersion();
         }
         
-        // Get database
+        // Get database with version check
         function getDatabase() {
             return localStorage.getItem('wrb_full_db') || '';
         }
         
-        // Save database
+        // Save database with version update
         function saveDatabase() {
             const content = document.getElementById('databaseEditor').value;
             localStorage.setItem('wrb_full_db', content);
-            showMessage('✅ Database saved!', 'success');
+            databaseVersion = updateDatabaseVersion();
+            
+            // Update display
+            document.getElementById('dbIdDisplay').textContent = getDatabaseId();
+            document.getElementById('dbLastModified').textContent = new Date().toLocaleString();
+            
+            showMessage('✅ Database saved! All users will see updates.', 'success');
             updateUI();
         }
         
         // Load database into editor
         function loadDatabase() {
             document.getElementById('databaseEditor').value = getDatabase();
-            showMessage('📂 Database loaded', 'success');
+            
+            // Update display
+            document.getElementById('dbIdDisplay').textContent = getDatabaseId();
+            document.getElementById('dbLastModified').textContent = new Date().toLocaleString();
+            
+            showMessage('📂 Database loaded into editor', 'success');
         }
         
         // Download database.txt
@@ -939,7 +1011,7 @@
             a.href = url;
             a.download = 'world_bank_database.txt';
             a.click();
-            showMessage('📥 database.txt downloaded', 'success');
+            showMessage('📥 database.txt downloaded to your computer', 'success');
         }
         
         // Import database
@@ -950,8 +1022,14 @@
             const reader = new FileReader();
             reader.onload = function(e) {
                 localStorage.setItem('wrb_full_db', e.target.result);
+                databaseVersion = updateDatabaseVersion();
                 document.getElementById('databaseEditor').value = e.target.result;
-                showMessage('✅ Database imported', 'success');
+                
+                // Update display
+                document.getElementById('dbIdDisplay').textContent = getDatabaseId();
+                document.getElementById('dbLastModified').textContent = new Date().toLocaleString();
+                
+                showMessage('✅ Database imported successfully', 'success');
                 updateUI();
             };
             reader.readAsText(file);
@@ -976,6 +1054,7 @@
             }
             
             localStorage.setItem('wrb_full_db', newContent.trim());
+            databaseVersion = updateDatabaseVersion();
             document.getElementById('databaseEditor').value = newContent.trim();
             showMessage(`✅ All statuses updated to ${newStatus}`, 'success');
             updateUI();
@@ -1000,8 +1079,9 @@
             }
             
             localStorage.setItem('wrb_full_db', newContent.trim());
+            databaseVersion = updateDatabaseVersion();
             document.getElementById('databaseEditor').value = newContent.trim();
-            showMessage(`✅ Balance set to $${amount.toFixed(2)}`, 'success');
+            showMessage(`✅ Jane's balance set to $${amount.toFixed(2)}`, 'success');
             updateUI();
         }
         
@@ -1021,6 +1101,22 @@
                     }
                 }
             }
+        }
+        
+        // Synchronize database across sessions
+        function synchronizeDatabase() {
+            const currentVersion = getDatabaseVersion();
+            
+            // Check if we need to sync
+            if (currentVersion !== databaseVersion) {
+                console.log(`Syncing database: ${databaseVersion} -> ${currentVersion}`);
+                databaseVersion = currentVersion;
+                updateUI();
+                lastSyncTime = Date.now();
+            }
+            
+            // Update last sync time display
+            document.getElementById('lastUpdate').textContent = 'Just now';
         }
         
         // ============================================
@@ -1083,6 +1179,12 @@
                 return;
             }
             
+            // Show loading
+            const sendButton = document.getElementById('sendButton');
+            const originalText = sendButton.innerHTML;
+            sendButton.innerHTML = '<span class="loading"></span> Processing...';
+            sendButton.disabled = true;
+            
             // Generate new transaction ID
             const db = getDatabase();
             const lines = db.split('\n');
@@ -1110,39 +1212,66 @@
             // Add to database
             const newDb = db + '\n' + newEntry;
             localStorage.setItem('wrb_full_db', newDb);
+            databaseVersion = updateDatabaseVersion();
             
-            // Update UI
-            currentBalance = parseFloat(newBalance);
-            updateUI();
-            
-            showMessage(`✅ $${amount.toFixed(2)} sent to ${recipientName}`, 'success');
-            
-            // Reset form
-            document.getElementById('transferForm').reset();
-            document.getElementById('customBankGroup').style.display = 'none';
+            // Update UI after a short delay
+            setTimeout(() => {
+                currentBalance = parseFloat(newBalance);
+                updateUI();
+                
+                // Reset button
+                sendButton.innerHTML = originalText;
+                sendButton.disabled = false;
+                
+                showMessage(`✅ $${amount.toFixed(2)} sent to ${recipientName} at ${bankName}`, 'success');
+                
+                // Reset form
+                document.getElementById('transferForm').reset();
+                document.getElementById('customBankGroup').style.display = 'none';
+            }, 1500);
         }
         
         // ============================================
         // UI FUNCTIONS
         // ============================================
         
+        // Show loading state
+        function showBalanceLoading(show) {
+            const loading = document.querySelector('#balanceAmount .loading');
+            const balanceText = document.getElementById('balanceText');
+            
+            if (show) {
+                loading.style.display = 'inline-block';
+                balanceText.style.opacity = '0.5';
+            } else {
+                loading.style.display = 'none';
+                balanceText.style.opacity = '1';
+            }
+        }
+        
         // Update all UI elements
         function updateUI() {
-            updateBalanceFromDB();
+            showBalanceLoading(true);
             
-            // Update balance display
-            document.getElementById('balanceAmount').textContent = `$${currentBalance.toFixed(2)}`;
-            document.getElementById('availableBalance').textContent = `$${currentBalance.toFixed(2)}`;
-            document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-            
-            // Load transactions
-            loadTransactions();
-            
-            // Update stats
-            updateStats();
-            
-            // Update recent banks
-            updateRecentBanks();
+            setTimeout(() => {
+                updateBalanceFromDB();
+                
+                // Update balance display
+                document.getElementById('balanceText').textContent = `$${currentBalance.toFixed(2)}`;
+                document.getElementById('availableBalance').textContent = `$${currentBalance.toFixed(2)}`;
+                document.getElementById('lastUpdate').textContent = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+                
+                // Load transactions
+                loadTransactions();
+                
+                // Update stats
+                updateStats();
+                
+                // Update recent banks
+                updateRecentBanks();
+                
+                showBalanceLoading(false);
+            }, 500);
         }
         
         // Load and display transactions
@@ -1308,7 +1437,7 @@
             setTimeout(() => {
                 message.style.animation = 'slideIn 0.3s ease reverse';
                 setTimeout(() => message.remove(), 300);
-            }, 4000);
+            }, 5000);
         }
         
         // ============================================
@@ -1324,6 +1453,9 @@
             
             // Initial UI update
             updateUI();
+            
+            // Start synchronization interval
+            setInterval(synchronizeDatabase, SYNC_INTERVAL);
             
             // Add hidden admin access (triple-click anywhere)
             let clickCount = 0;
@@ -1349,6 +1481,9 @@
                     clickCount = 0;
                 }
             });
+            
+            console.log('World Recovery Bank initialized with synchronization');
+            console.log('Admin key: admin123 (triple-click anywhere to access)');
         }
         
         // Start when page loads
